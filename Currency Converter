@@ -1,0 +1,157 @@
+'''
+Currency & Crypto Converter
+CS 101 Final Project
+July 26 2026
+'''
+
+
+########################################################
+'''Imports'''
+########################################################
+import tkinter as tk
+
+
+
+
+root = tk.Tk()
+root.title("Currency & Crypto Converter")
+root.geometry("420x220")
+
+from tkinter import ttk
+
+########################################################
+'''Currencies & Rates Fiat Tab'''
+########################################################
+
+currencies = ["USD", "EUR", "JPY", "GBP", "CAD"]
+
+fiat_rates_usd = {
+    "USD": 1.0,
+    "EUR": 0.92,
+    "JPY": 157.0,
+    "GBP": 0.79,
+    "CAD": 1.36,
+}
+
+########################################################
+'''Fiat Tab GUI'''
+########################################################
+
+title_label = ttk.Label(root, text="Currency Converter", font=("Helvetica", 20, "bold"))
+title_label.pack(side="top", pady=(10,5))
+
+notebook = ttk.Notebook(root)
+notebook.pack(expand=True, fill="both", padx=10, pady=10)
+
+fiat_tab = ttk.Frame(notebook)
+notebook.add(fiat_tab, text="Fiat")
+
+from_currency = ttk.Combobox(fiat_tab, values=currencies, width=8, state="readonly")
+from_currency.current(0)
+from_currency.grid(row=0, column=0, padx=5, pady=20)
+
+from_amount = ttk.Entry(fiat_tab, width=10)
+from_amount.insert(0, "0.00")
+from_amount.grid(row=1, column=0, padx=5)
+
+arrow_label = ttk.Label(fiat_tab, text="➜", font=("Arial", 16))
+arrow_label.grid(row=0, column=1, rowspan=2, padx=10)
+
+to_currency = ttk.Combobox(fiat_tab, values=currencies, width=8, state="readonly")
+to_currency.current(1)
+to_currency.grid(row=0, column=2, padx=5, pady=20)
+
+to_amount = ttk.Entry(fiat_tab, width=10)
+to_amount.insert(0, "0.00")
+to_amount.grid(row=1, column=2, padx=5)
+
+########################################################
+'''Fiat Tab Math'''
+########################################################
+
+
+def calculate_fiat():
+    try:
+        amount = float(from_amount.get())
+    except ValueError:
+        to_amount.delete(0, tk.END)
+        to_amount.insert(0, "Error")
+        return
+    
+    amount_in_usd = amount / fiat_rates_usd[from_currency.get()]
+    result = amount_in_usd * fiat_rates_usd[to_currency.get()]
+    
+    to_amount.delete(0, tk.END)
+    to_amount.insert(0, f"{result:.2f}")
+    
+    
+calculate_fiat_btn = ttk.Button(fiat_tab, text="Calculate", command=calculate_fiat)
+calculate_fiat_btn.grid(row=2, column=0, columnspan=3, pady=15)
+
+
+
+########################################################
+'''Currencies & Rates Crypto Tab'''
+########################################################
+
+
+
+crypto_currencies = ["BTC", "ETH", "USDT", "SOL", "DOGE"]
+
+crypto_rates_usd = {
+    "BTC": 65000.0,
+    "ETH": 3200.0,
+    "USDT": 1.0,
+    "SOL": 150.0,
+    "DOGE": 0.12,
+}
+
+
+########################################################
+'''Crypto Tab GUI'''
+########################################################
+
+crypto_tab = ttk.Frame(notebook)
+notebook.add(crypto_tab, text="Crypto")
+
+from_crypto = ttk.Combobox(crypto_tab, values=crypto_currencies, width=8, state="readonly")
+from_crypto.current(0)
+from_crypto.grid(row=0, column=0, padx=5, pady=20)
+
+from_crypto_amount = ttk.Entry(crypto_tab, width=10)
+from_crypto_amount.insert(0, "0.00")
+from_crypto_amount.grid(row=1, column=0, padx=5)
+
+crypto_arrow_label = ttk.Label(crypto_tab, text="➜", font=("Arial",16))
+crypto_arrow_label.grid(row=0, column=1, rowspan=2, padx=10)
+
+to_crypto = ttk.Combobox(crypto_tab, values =crypto_currencies, width=8, state="readonly")
+to_crypto.current(1)
+to_crypto.grid(row=0, column=2, padx=5, pady=20)
+
+to_crypto_amount = ttk.Entry(crypto_tab, width=10)
+to_crypto_amount.insert(0, "0.00")
+to_crypto_amount.grid(row=1, column=2, padx=5)
+
+########################################################
+'''Crypto Tab Math'''
+########################################################
+
+def calculate_crypto():
+    try:
+        amount=float(from_crypto_amount.get())
+    except ValueError:
+        to_crypto_amount.delete(0, tk.END)
+        to_crypto_amount.insert(0, "Error")
+        return
+    
+    amount_in_usd = amount * crypto_rates_usd[from_crypto.get()]
+    result = amount_in_usd / crypto_rates_usd[to_crypto.get()]
+    
+    to_crypto_amount.delete(0, tk.END)
+    to_crypto_amount.insert(0, f"{result:.4f}")
+    
+calculate_crypto_btn = ttk.Button(crypto_tab, text="Calculate", command=calculate_crypto)
+calculate_crypto_btn.grid(row=2, column=0, columnspan=3, pady=15)
+
+root.mainloop()
